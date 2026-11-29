@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from export_spotify import (
     SpotifyClient,
+    SpotifyReauthorizationRequired,
     fetch_artist_genres,
     load_token,
     normalize_track,
@@ -52,4 +53,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SpotifyReauthorizationRequired as error:
+        raise SystemExit(str(error)) from None

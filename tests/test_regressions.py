@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import io
 import json
 import sys
+import urllib.error
 from pathlib import Path
 
 import pytest
@@ -290,3 +292,72 @@ def test_expired_oauth_state_is_discarded(
 
     assert export_spotify.load_oauth_state() == ""
     assert not state_cache.exists()
+
+
+@pytest.mark.parametrize(
+    ("has_valid_access_token", "refresh_error"),
+    [(False, "invalid_grant"), (True, "invalid_grant"), (False, "invalid_client")],
+)
+def test_spotify_export_distinguishes_reauthorization_from_other_errors(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    has_valid_access_token: bool,
+    refresh_error: str,
+) -> None:
+    token_cache = tmp_path / "spotify-token.json"
+    tracks = tmp_path / "tracks.csv"
+    tracks.write_text("previous export\n", encoding="utf-8")
+    monkeypatch.setenv("SPOTIFY_REFRESH_TOKEN", "rejected-refresh")
+    if has_valid_access_token:
+        export_spotify.write_json(token_cache, {
+            "refresh_token": "rejected-refresh", "access_token": "cached-access",
+            "expires_at": 4_000_000_000,
+        })
+    monkeypatch.setattr(export_spotify, "ROOT", tmp_path)
+    monkeypatch.setattr(export_spotify, "TOKEN_CACHE", token_cache)
+    monkeypatch.setattr(sys, "argv", [
+        "export_spotify.py", "--client-id", "client", "--client-secret", "secret",
+        "--output", str(tracks), "--no-interactive",
+    ])
+
+    def reject_access_token(*_args, **_kwargs):
+        raise urllib.error.HTTPError(
+            "https://api.spotify.com/v1/me/tracks", 401, "Unauthorized", {}, io.BytesIO(b"{}")
+        )
+
+    def reject_refresh_token(*_args, **_kwargs):
+        raise export_spotify.SpotifyApiError(400, json.dumps({"error": refresh_error}))
+
+    monkeypatch.setattr(export_spotify.urllib.request, "urlopen", reject_access_token)
+    monkeypatch.setattr(export_spotify, "post_form", reject_refresh_token)
+
+    if refresh_error == "invalid_grant":
+        assert export_spotify.main() == 78
+        assert "invalid_grant" in capsys.readouterr().err
+    else:
+        with pytest.raises(export_spotify.SpotifyApiError, match="invalid_client"):
+            export_spotify.main()
+    assert not token_cache.exists()
+    assert tracks.read_text(encoding="utf-8") == "previous export\n"
+
+
+def test_spotify_auth_only_reauthorizes_with_an_existing_env_token(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    token_cache = tmp_path / "spotify-token.json"
+    tracks = tmp_path / "tracks.csv"
+    fresh_token = {"access_token": "new-access", "refresh_token": "new-refresh"}
+    monkeypatch.setattr(export_spotify, "ROOT", tmp_path)
+    monkeypatch.setattr(export_spotify, "TOKEN_CACHE", token_cache)
+    monkeypatch.setenv("SPOTIFY_REFRESH_TOKEN", "old-env-refresh")
+    monkeypatch.setattr(sys, "argv", [
+        "export_spotify.py", "--client-id", "client", "--client-secret", "secret",
+        "--output", str(tracks), "--reauthorize", "--auth-only",
+    ])
+    monkeypatch.setattr(export_spotify, "request_user_token", lambda *_args: fresh_token)
+    monkeypatch.setattr(export_spotify, "post_form", lambda *_args: pytest.fail("Refreshed old token"))
+
+    assert export_spotify.main() == 0
+    assert export_spotify.read_json(token_cache, {}) == fresh_token
+    assert not tracks.exists()

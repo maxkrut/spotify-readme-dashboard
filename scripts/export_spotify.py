@@ -44,12 +44,12 @@ MAX_RETRY_AFTER_SECONDS = max(1, int(os.getenv("SPOTIFY_MAX_RETRY_AFTER_SECONDS"
 MAX_RATE_LIMIT_RETRIES = max(1, int(os.getenv("SPOTIFY_MAX_RATE_LIMIT_RETRIES", "20")))
 RETRYABLE_HTTP_STATUS_CODES = {500, 502, 503, 504}
 ARTIST_BATCH_SIZE = min(50, max(1, int(os.getenv("SPOTIFY_ARTIST_BATCH_SIZE", "50"))))
+SPOTIFY_REAUTH_EXIT_CODE = 78
 SPOTIFY_REAUTH_MESSAGE = (
     "Spotify refresh token is expired, revoked, or invalid (invalid_grant). "
-    "Cached user token was discarded if present. "
-    "Reauthorize locally with `python scripts/export_spotify.py --verbose`, "
-    "then copy the new `refresh_token` from `.cache/spotify-token.json` "
-    "into the `SPOTIFY_REFRESH_TOKEN` GitHub secret."
+    "Run `python scripts/export_spotify.py --reauthorize --auth-only` locally, "
+    "then update the `SPOTIFY_REFRESH_TOKEN` GitHub secret with the new "
+    "`refresh_token` from `.cache/spotify-token.json`."
 )
 
 MANUAL_FIELDS = ["year", "primary_genre", "genres", "genre_status", "rating", "status", "tags", "notes"]
@@ -155,7 +155,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--reauthorize",
         action="store_true",
-        help="Ignore cached refresh tokens and run the Spotify authorization flow again.",
+        help="Run the Spotify authorization flow again, even if a token is available.",
+    )
+    parser.add_argument(
+        "--auth-only",
+        action="store_true",
+        help="Get and cache a user token, then exit before exporting library data.",
     )
     parser.add_argument(
         "--print-auth-url",
@@ -353,7 +358,7 @@ def refresh_access_token(
             client_secret,
         )
     except SpotifyApiError as error:
-        if spotify_error_code(error.message) == "invalid_grant":
+        if error.status == 400 and spotify_error_code(error.message) == "invalid_grant":
             discard_cached_user_token()
             raise SpotifyReauthorizationRequired(SPOTIFY_REAUTH_MESSAGE) from error
         raise
@@ -545,8 +550,10 @@ def load_token(args: argparse.Namespace) -> dict[str, Any]:
         )
 
     token = {} if args.reauthorize else read_json(TOKEN_CACHE, {})
-    if os.getenv("SPOTIFY_REFRESH_TOKEN") and not token.get("refresh_token"):
-        token["refresh_token"] = os.getenv("SPOTIFY_REFRESH_TOKEN")
+    if not args.reauthorize and not token.get("refresh_token"):
+        refresh_token = os.getenv("SPOTIFY_REFRESH_TOKEN")
+        if refresh_token:
+            token["refresh_token"] = refresh_token
 
     if args.callback_url:
         token = request_user_token(
@@ -568,7 +575,7 @@ def load_token(args: argparse.Namespace) -> dict[str, Any]:
             token = refresh_access_token(token, args.client_id, args.client_secret)
         except SpotifyReauthorizationRequired as error:
             if args.no_interactive:
-                raise SystemExit(str(error)) from error
+                raise
             print(str(error), file=sys.stderr)
             token = {}
         else:
@@ -611,10 +618,7 @@ class SpotifyClient:
         if self.token.get("grant_type") == "client_credentials":
             self.token = request_client_credentials_token(self.client_id, self.client_secret)
             return
-        try:
-            self.token = refresh_access_token(self.token, self.client_id, self.client_secret)
-        except SpotifyReauthorizationRequired as error:
-            raise SystemExit(str(error)) from error
+        self.token = refresh_access_token(self.token, self.client_id, self.client_secret)
         if self.cache_token:
             write_json(TOKEN_CACHE, self.token)
 
@@ -643,10 +647,7 @@ class SpotifyClient:
             except urllib.error.HTTPError as error:
                 body = error.read().decode("utf-8", errors="replace")
                 if error.code == 401 and self.token.get("refresh_token"):
-                    try:
-                        self.token = refresh_access_token(self.token, self.client_id, self.client_secret)
-                    except SpotifyReauthorizationRequired as refresh_error:
-                        raise SystemExit(str(refresh_error)) from refresh_error
+                    self.token = refresh_access_token(self.token, self.client_id, self.client_secret)
                     if self.cache_token:
                         write_json(TOKEN_CACHE, self.token)
                     continue
@@ -1237,8 +1238,7 @@ def write_tracks(path: Path, tracks: dict[str, dict[str, str]]) -> None:
             writer.writerow({field: row.get(field, "") for field in FIELDNAMES})
 
 
-def main() -> None:
-    args = parse_args()
+def run(args: argparse.Namespace) -> None:
     output_path = resolve_path(args.output)
     if args.print_auth_url:
         if not args.client_id:
@@ -1246,6 +1246,10 @@ def main() -> None:
         state = new_oauth_state()
         save_oauth_state(state)
         print(spotify_authorization_url(args.client_id, args.redirect_uri, args.scope, state))
+        return
+    if args.auth_only:
+        load_token(args)
+        print(f"Spotify authorization is ready in {TOKEN_CACHE}.")
         return
     if args.verbose:
         log_file = resolve_path(args.log_file)
@@ -1316,5 +1320,14 @@ def main() -> None:
     print(f"Wrote {len(collected)} tracks to {output_path}")
 
 
+def main() -> int:
+    try:
+        run(parse_args())
+    except SpotifyReauthorizationRequired as error:
+        print(error, file=sys.stderr)
+        return SPOTIFY_REAUTH_EXIT_CODE
+    return 0
+
+
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

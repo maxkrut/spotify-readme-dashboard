@@ -114,7 +114,7 @@ Weekly updates use the schedule already included in `.github/workflows/update-re
 | `Missing PRIVATE_DATA_REPO` or `Missing PRIVATE_DATA_TOKEN` | Add the secrets to the public dashboard repository, then rerun the workflow. A run started before setup will fail this check. |
 | Private checkout fails or cannot push | Confirm `owner/name`, token expiration and Contents read/write access to that private repository. |
 | `Private repo must contain data/tracks.csv` | Commit the real CSV at that exact path on the private repository's default branch. |
-| Spotify `invalid_grant` | Run the local export again to reauthorize, then replace the `SPOTIFY_REFRESH_TOKEN` secret. |
+| Spotify reauthorization required (`invalid_grant`) | The published dashboard stays available. Run `python scripts/export_spotify.py --reauthorize --auth-only`, replace the `SPOTIFY_REFRESH_TOKEN` secret, then run **Update public README** again. |
 | Spotify `403` | Check the app owner's Premium status and app user access in Spotify's dashboard; see [Development Mode access](https://developer.spotify.com/documentation/web-api/concepts/quota-modes). |
 | Redirect URI error | The URI in Spotify app settings and `.env` must match exactly, including the port and `/callback`. |
 | No movement badges or weekly changes | Let the scheduled workflow collect a second snapshot; no earlier history is invented. |

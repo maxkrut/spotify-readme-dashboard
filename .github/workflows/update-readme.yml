@@ -72,27 +72,49 @@ jobs:
           done
 
       - name: Export Spotify metadata
+        id: spotify_export
         if: env.SPOTIFY_CLIENT_ID != '' && env.SPOTIFY_CLIENT_SECRET != '' && env.SPOTIFY_REFRESH_TOKEN != ''
-        run: python scripts/export_spotify.py --no-interactive --verbose
+        run: |
+          status=0
+          python scripts/export_spotify.py --no-interactive --verbose || status=$?
+          # The exporter reserves exit 78 for Spotify reauthorization.
+          if [ "$status" -ne 78 ]; then
+            exit "$status"
+          fi
+          echo 'reauthorization_required=true' >> "$GITHUB_OUTPUT"
+          echo '::warning title=Spotify reauthorization required::Spotify returned invalid_grant. The last published dashboard is still available.'
+          {
+            echo '### Spotify reauthorization required'
+            echo
+            echo 'Spotify returned `invalid_grant`. This run kept the last published dashboard.'
+            echo
+            echo 'Run `python scripts/export_spotify.py --reauthorize --auth-only` locally, update the `SPOTIFY_REFRESH_TOKEN` Actions secret, then run this workflow again.'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Backfill MusicBrainz artist countries
+        if: steps.spotify_export.outputs.reauthorization_required != 'true'
         run: python scripts/backfill_countries_musicbrainz.py --fetch-missing-artists
 
       - name: Enrich genres from MusicBrainz cache
+        if: steps.spotify_export.outputs.reauthorization_required != 'true'
         run: python scripts/enrich_genres_musicbrainz.py --offline
 
       - name: Apply genre rules
+        if: steps.spotify_export.outputs.reauthorization_required != 'true'
         run: python scripts/apply_genre_rules.py --overwrite
 
       - name: Audit every artist and genre assignment
+        if: steps.spotify_export.outputs.reauthorization_required != 'true'
         run: python scripts/audit_genres.py
 
       - name: Build public artifacts
+        if: steps.spotify_export.outputs.reauthorization_required != 'true'
         run: |
           python scripts/build_readme.py
           python scripts/validate_dashboard.py README.md
 
       - name: Commit private data updates
+        if: steps.spotify_export.outputs.reauthorization_required != 'true'
         run: |
           mkdir -p .private-data/data .private-data/.cache
           cp data/tracks.csv .private-data/data/tracks.csv
@@ -125,6 +147,7 @@ jobs:
           rm -rf .cache .private-data
 
       - name: Commit public README updates
+        if: steps.spotify_export.outputs.reauthorization_required != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

@@ -25,13 +25,15 @@ Set these secrets in the public repository:
 
 ## Spotify Refresh Token Rotation
 
-Spotify user refresh tokens expire after six months. When the weekly workflow logs an `invalid_grant` refresh error, or when adding the newer `user-top-read` / `user-read-recently-played` scopes, reauthorize locally:
+The workflow exchanges the configured refresh token for a Spotify access token on each export. The refresh token expires six months after you authorized the app. A new authorization requires signing in to Spotify. See [Spotify's token documentation](https://developer.spotify.com/documentation/web-api/tutorials/refreshing-tokens).
+
+If Spotify returns `invalid_grant`, the update finishes with a **Spotify reauthorization required** warning and keeps the last published dashboard. Reauthorize locally to resume exports or add scopes such as `user-top-read` and `user-read-recently-played`.
 
 ```bash
-python scripts/export_spotify.py --verbose
+python scripts/export_spotify.py --reauthorize --auth-only
 ```
 
-Then copy the new `refresh_token` value from `.cache/spotify-token.json` into the public repository `SPOTIFY_REFRESH_TOKEN` secret. Do not keep retrying the old token.
+Set the public repository's `SPOTIFY_REFRESH_TOKEN` secret to the new `refresh_token` from `.cache/spotify-token.json`. Then run **Update public README** again.
 
 ## Private Data Repository
 
