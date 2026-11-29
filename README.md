@@ -27,7 +27,7 @@ Follow the [`step-by-step setup guide`](SETUP.md) for prerequisites, commands an
 
 The dashboard below shows this repository owner's library. In a new copy, the first successful update replaces the inherited example with your own music.
 
-_Last updated 2026-11-29 09:30 UTC._
+_Last updated 2026-11-29 09:49 UTC._
 
 No audio files are included: this repository publishes generated summaries from a private CSV archive.
 
@@ -243,9 +243,9 @@ Each lead artist appears under one dominant genre: the most frequent primary gen
 
 | Source / coverage | Status |
 | --- | --- |
-| Library export | 2026-11-29 09:29 UTC · current |
-| Spotify top artists | 2026-11-29 09:29 UTC · current |
-| Recently played snapshot | 2026-11-29 09:29 UTC · current |
+| Library export | 2026-11-29 09:49 UTC · current |
+| Spotify top artists | 2026-11-29 09:49 UTC · current |
+| Recently played snapshot | 2026-11-29 09:49 UTC · current |
 | Listening sample | 2026-11-27 12:02 – 2026-11-29 07:10 UTC; 50 plays |
 | Tracks with a usable genre | 2,053 / 2,069 (99.2%) |
 | Tracks awaiting genre confirmation | 3 |
