@@ -27,7 +27,7 @@ Follow the [`step-by-step setup guide`](SETUP.md) for prerequisites, commands an
 
 The dashboard below shows this repository owner's library. In a new copy, the first successful update replaces the inherited example with your own music.
 
-_Last updated 2026-11-16 13:44 UTC._
+_Last updated 2026-11-29 09:30 UTC._
 
 No audio files are included: this repository publishes generated summaries from a private CSV archive.
 
@@ -54,13 +54,13 @@ Albums ranked by the number of distinct liked tracks. At least five liked tracks
 
 ## This Week in the Library
 
-Changes between observations on 2026-11-02 and 2026-11-16. These are library changes, not listening counts.
+Changes between observations on 2026-11-16 and 2026-11-29. These are library changes, not listening counts.
 
-**6** new tracks · **6** new liked tracks · **3** new artists · **6** new albums · **0** new countries
+**6** new tracks · **6** new liked tracks · **4** new artists · **5** new albums · **0** new countries
 
 Removed from the library: **0** tracks.
 
-Genre share changes: Rock / Psych / Prog: -0.7 pp; Metal: +0.7 pp; Electronic / Ambient: -0.2 pp. Metadata corrections can also change these shares.
+Genre share changes: Metal: +0.7 pp; Rock / Psych / Prog: -0.7 pp; Electronic / Ambient: -0.2 pp. Metadata corrections can also change these shares.
 
 ## Latest Liked Tracks
 
@@ -69,6 +69,24 @@ The ten most recent known like dates. Legacy tracks with mixed playlist/like dat
 <div align="center">
 <table width="100%" cellpadding="8" cellspacing="0">
 <tbody>
+<tr>
+<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/50PeqUz1BjMw9ayNTk5O4d">I&#x27;ve Been Thinking About You</a></strong> — Londonbeat<br/><small>Best! The Singles 16 Tracks · 1995 · dance-pop · Liked 2026-11-27</small></td>
+</tr>
+<tr>
+<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/3PKJXbnd19BRICiQOHfKa1">Shadows of &#x27;96</a></strong> — Ulver<br/><small>Shadows of &#x27;96 · 2026 · experimental · Liked 2026-11-25</small></td>
+</tr>
+<tr>
+<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/4G7zkO49rwYKNJKBVncGt5">Odd Fellows Rest</a></strong> — Crowbar<br/><small>Odd Fellows Rest · 2003 · sludge metal · Liked 2026-11-23</small></td>
+</tr>
+<tr>
+<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/4slafBN2IAxcBBsZemUv2v">Paradox of the Arrow</a></strong> — Assumption<br/><small>Paradox of the Arrow · 2026 · Liked 2026-11-23</small></td>
+</tr>
+<tr>
+<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/1ocNncrfGP158b9FgaOIpB">So Did We - Remastered</a></strong> — ISIS<br/><small>Panopticon (Remastered) · 2004 · post-metal · Liked 2026-11-22</small></td>
+</tr>
+<tr>
+<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/4Y9mHboRH0F1Zd2hFYTozN">The Orca Cliffs</a></strong> — Wolves In The Throne Room<br/><small>Estuary · 2026 · atmospheric black metal · Liked 2026-11-20</small></td>
+</tr>
 <tr>
 <td align="left" valign="top"><strong><a href="https://open.spotify.com/track/2YDXUVUBVi4p4ipcuYI1H3">Knights of Tiamat</a></strong> — Wolves In The Throne Room<br/><small>Estuary · 2026 · atmospheric black metal · Liked 2026-11-10</small></td>
 </tr>
@@ -80,24 +98,6 @@ The ten most recent known like dates. Legacy tracks with mixed playlist/like dat
 </tr>
 <tr>
 <td align="left" valign="top"><strong><a href="https://open.spotify.com/track/7dy0R8QMstKWrzSQy3XdEE">That Fair and Warlike Form</a></strong> — Khan<br/><small>That Fair and Warlike Form // Return to Dust · 2025 · Liked 2026-11-10</small></td>
-</tr>
-<tr>
-<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/75FfRNqsEq404nl9R9RBpG">Sense of Calm</a></strong> — Distant Dream<br/><small>Point of View · 2020 · Liked 2026-11-09</small></td>
-</tr>
-<tr>
-<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/1wGzfusEczduZyOPCmHlCm">My Heart Belongs to the North</a></strong> — Erang<br/><small>Within the Land of My Imagination I Am the Only God · 2014 · dungeon synth · Liked 2026-11-08</small></td>
-</tr>
-<tr>
-<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/1FltTqmmqzR9e53xDkNGJ4">Mountain</a></strong> — Enslaved<br/><small>Mið · 2026 · black metal · Liked 2026-10-30</small></td>
-</tr>
-<tr>
-<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/6uwwXjKKEBy6B1LcCiqp6e">Never Leave</a></strong> — Diamond Rain<br/><small>Chapter One · 2026 · Liked 2026-10-30</small></td>
-</tr>
-<tr>
-<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/2a97ueIkAqqmzAnMRh7v35">The Awakening</a></strong> — HOSTILIA<br/><small>The Curse of Khamun · 2026 · thrash metal · Liked 2026-10-30</small></td>
-</tr>
-<tr>
-<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/0X2UI4M1ewu5lvMC0WJjCd">Medieval Noir</a></strong> — Erang<br/><small>MEDIEVAL NOIR · 2026 · dungeon synth · Liked 2026-10-30</small></td>
 </tr>
 </tbody>
 </table>
@@ -139,10 +139,10 @@ Artist origins across release decades, using MusicBrainz, Wikidata and curated o
 
 Each lead artist appears under one dominant genre: the most frequent primary genre among their recordings in this library. Source-linked artist profiles resolve ties and documented career-wide exceptions. Track totals follow the lead artist's category; release-specific genres remain in the underlying data.
 
-15 tracks have no usable genre and are excluded from the atlas. They remain in library totals as Unclassified.
+16 tracks have no usable genre and are excluded from the atlas. They remain in library totals as Unclassified.
 
 <details>
-<summary><strong>Metal</strong> · 55 genres · 961 track assignments</summary>
+<summary><strong>Metal</strong> · 55 genres · 964 track assignments</summary>
 
 ![Metal genre atlas](assets/atlas/metal.svg)
 
@@ -156,7 +156,7 @@ Each lead artist appears under one dominant genre: the most frequent primary gen
 </details>
 
 <details>
-<summary><strong>Electronic / Ambient</strong> · 35 genres · 202 track assignments</summary>
+<summary><strong>Electronic / Ambient</strong> · 36 genres · 204 track assignments</summary>
 
 ![Electronic / Ambient genre atlas](assets/atlas/electronic-ambient.svg)
 
@@ -243,13 +243,13 @@ Each lead artist appears under one dominant genre: the most frequent primary gen
 
 | Source / coverage | Status |
 | --- | --- |
-| Library export | 2026-11-16 13:43 UTC · current |
-| Spotify top artists | 2026-11-16 13:43 UTC · current |
-| Recently played snapshot | 2026-11-16 13:43 UTC · current |
-| Listening sample | 2026-11-12 13:31 – 2026-11-16 12:18 UTC; 50 plays |
-| Tracks with a usable genre | 2,048 / 2,063 (99.3%) |
+| Library export | 2026-11-29 09:29 UTC · current |
+| Spotify top artists | 2026-11-29 09:29 UTC · current |
+| Recently played snapshot | 2026-11-29 09:29 UTC · current |
+| Listening sample | 2026-11-27 12:02 – 2026-11-29 07:10 UTC; 50 plays |
+| Tracks with a usable genre | 2,053 / 2,069 (99.2%) |
 | Tracks awaiting genre confirmation | 3 |
-| Tracks with a known artist country | 1,991 / 2,063 (96.5%) |
+| Tracks with a known artist country | 1,994 / 2,069 (96.4%) |
 
 Coverage measures completeness, not verification of every genre or country. Build time above is separate from source freshness.
 
