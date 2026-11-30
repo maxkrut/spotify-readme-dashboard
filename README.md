@@ -27,7 +27,7 @@ Follow the [`step-by-step setup guide`](SETUP.md) for prerequisites, commands an
 
 The dashboard below shows this repository owner's library. In a new copy, the first successful update replaces the inherited example with your own music.
 
-_Last updated 2026-11-29 09:49 UTC._
+_Last updated 2026-11-30 17:01 UTC._
 
 No audio files are included: this repository publishes generated summaries from a private CSV archive.
 
@@ -46,6 +46,7 @@ Albums ranked by the number of distinct liked tracks. At least five liked tracks
 <a href="https://open.spotify.com/album/3BXI5u6ukjK3JmWI53hbzl"><img src="https://i.scdn.co/image/ab67616d0000b2731b60219eea92ca9071ac0d86" width="72" height="72" alt="Enslaved - Blodhemn" /></a>
 <a href="https://open.spotify.com/album/7DMbJmJnbuv5EGFsNPfh6K"><img src="https://i.scdn.co/image/ab67616d0000b273ff14e1a404e50e95f64b3027" width="72" height="72" alt="Enslaved - Eld" /></a>
 <a href="https://open.spotify.com/album/4b7oroZfX3w5vaRaotvr6p"><img src="https://i.scdn.co/image/ab67616d0000b273e4f5448b3adf7854889ce6c1" width="72" height="72" alt="Opeth - My Arms, Your Hearse" /></a>
+<a href="https://open.spotify.com/album/1Jld5qR1CIfyvG4GYcrexK"><img src="https://i.scdn.co/image/ab67616d0000b2738c862cce633d67a0b2973275" width="72" height="72" alt="Shape Of Despair - Monotony Fields" /></a>
 <a href="https://open.spotify.com/album/5qIvAO77qv1y8VxdRXa7Uv"><img src="https://i.scdn.co/image/ab67616d0000b2735ff8d781e39bbdb2070c4d25" width="72" height="72" alt="Ulver - The Assassination of Julius Caesar" /></a>
 <a href="https://open.spotify.com/album/5RL3iKkCVR0roH1V63pfri"><img src="https://i.scdn.co/image/ab67616d0000b273301b8629e4642d59dfdd7a46" width="72" height="72" alt="Obscure - On Formaldehyde" /></a>
 <a href="https://open.spotify.com/album/1AAzWBkgkhlIxmR3FH41pR"><img src="https://i.scdn.co/image/ab67616d0000b273e85d9d8144bcfc5af72dd1ee" width="72" height="72" alt="Obsequiae - Aria of Vernal Tombs" /></a>
@@ -54,13 +55,13 @@ Albums ranked by the number of distinct liked tracks. At least five liked tracks
 
 ## This Week in the Library
 
-Changes between observations on 2026-11-16 and 2026-11-29. These are library changes, not listening counts.
+Changes between observations on 2026-11-16 and 2026-11-30. These are library changes, not listening counts.
 
-**6** new tracks · **6** new liked tracks · **4** new artists · **5** new albums · **0** new countries
+**11** new tracks · **11** new liked tracks · **4** new artists · **6** new albums · **0** new countries
 
 Removed from the library: **0** tracks.
 
-Genre share changes: Metal: +0.7 pp; Rock / Psych / Prog: -0.7 pp; Electronic / Ambient: -0.2 pp. Metadata corrections can also change these shares.
+Genre share changes: Metal: +0.9 pp; Rock / Psych / Prog: -0.8 pp; Electronic / Ambient: -0.2 pp. Metadata corrections can also change these shares.
 
 ## Latest Liked Tracks
 
@@ -69,6 +70,21 @@ The ten most recent known like dates. Legacy tracks with mixed playlist/like dat
 <div align="center">
 <table width="100%" cellpadding="8" cellspacing="0">
 <tbody>
+<tr>
+<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/4O7X92Sg2KJTaxWiLkPt8F">One More Day</a></strong> — Cult Of Luna; David Eugene Edwards<br/><small>In the Shadow of Your Shadow · 2026 · post-metal · Liked 2026-11-30</small></td>
+</tr>
+<tr>
+<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/0O3yOAZTXYQTdbRpB0Wl53">The Distant Dream of Life</a></strong> — Shape Of Despair<br/><small>Monotony Fields · 2015 · funeral doom metal · Liked 2026-11-29</small></td>
+</tr>
+<tr>
+<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/5vjuxAKOgtKGDTAfLKFxS6">Monotony Fields</a></strong> — Shape Of Despair<br/><small>Monotony Fields · 2015 · funeral doom metal · Liked 2026-11-29</small></td>
+</tr>
+<tr>
+<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/6MlYQ2wTknOenhhYhofmdy">Descending Inner Night</a></strong> — Shape Of Despair<br/><small>Monotony Fields · 2015 · funeral doom metal · Liked 2026-11-29</small></td>
+</tr>
+<tr>
+<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/2gGOdldXyaLKDBNAAwUKa9">Reaching the Innermost</a></strong> — Shape Of Despair<br/><small>Monotony Fields · 2015 · funeral doom metal · Liked 2026-11-29</small></td>
+</tr>
 <tr>
 <td align="left" valign="top"><strong><a href="https://open.spotify.com/track/50PeqUz1BjMw9ayNTk5O4d">I&#x27;ve Been Thinking About You</a></strong> — Londonbeat<br/><small>Best! The Singles 16 Tracks · 1995 · dance-pop · Liked 2026-11-27</small></td>
 </tr>
@@ -83,21 +99,6 @@ The ten most recent known like dates. Legacy tracks with mixed playlist/like dat
 </tr>
 <tr>
 <td align="left" valign="top"><strong><a href="https://open.spotify.com/track/1ocNncrfGP158b9FgaOIpB">So Did We - Remastered</a></strong> — ISIS<br/><small>Panopticon (Remastered) · 2004 · post-metal · Liked 2026-11-22</small></td>
-</tr>
-<tr>
-<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/4Y9mHboRH0F1Zd2hFYTozN">The Orca Cliffs</a></strong> — Wolves In The Throne Room<br/><small>Estuary · 2026 · atmospheric black metal · Liked 2026-11-20</small></td>
-</tr>
-<tr>
-<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/2YDXUVUBVi4p4ipcuYI1H3">Knights of Tiamat</a></strong> — Wolves In The Throne Room<br/><small>Estuary · 2026 · atmospheric black metal · Liked 2026-11-10</small></td>
-</tr>
-<tr>
-<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/7bcQyoYSFpm63nPs1a9EWZ">Ode to a Wayside Flower</a></strong> — Elyvilon<br/><small>Tales from the Path, Vol. II · 2026 · Liked 2026-11-10</small></td>
-</tr>
-<tr>
-<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/6i6lj9qhRtJ51a8QH02Pxm">Dead Eternity</a></strong> — In Flames<br/><small>Subterranean · 1995 · melodic death metal · Liked 2026-11-10</small></td>
-</tr>
-<tr>
-<td align="left" valign="top"><strong><a href="https://open.spotify.com/track/7dy0R8QMstKWrzSQy3XdEE">That Fair and Warlike Form</a></strong> — Khan<br/><small>That Fair and Warlike Form // Return to Dust · 2025 · Liked 2026-11-10</small></td>
 </tr>
 </tbody>
 </table>
@@ -142,7 +143,7 @@ Each lead artist appears under one dominant genre: the most frequent primary gen
 16 tracks have no usable genre and are excluded from the atlas. They remain in library totals as Unclassified.
 
 <details>
-<summary><strong>Metal</strong> · 55 genres · 964 track assignments</summary>
+<summary><strong>Metal</strong> · 55 genres · 969 track assignments</summary>
 
 ![Metal genre atlas](assets/atlas/metal.svg)
 
@@ -243,13 +244,13 @@ Each lead artist appears under one dominant genre: the most frequent primary gen
 
 | Source / coverage | Status |
 | --- | --- |
-| Library export | 2026-11-29 09:49 UTC · current |
-| Spotify top artists | 2026-11-29 09:49 UTC · current |
-| Recently played snapshot | 2026-11-29 09:49 UTC · current |
-| Listening sample | 2026-11-27 12:02 – 2026-11-29 07:10 UTC; 50 plays |
-| Tracks with a usable genre | 2,053 / 2,069 (99.2%) |
+| Library export | 2026-11-30 17:01 UTC · current |
+| Spotify top artists | 2026-11-30 17:01 UTC · current |
+| Recently played snapshot | 2026-11-30 17:01 UTC · current |
+| Listening sample | 2026-11-29 13:35 – 2026-11-30 14:55 UTC; 50 plays |
+| Tracks with a usable genre | 2,058 / 2,074 (99.2%) |
 | Tracks awaiting genre confirmation | 3 |
-| Tracks with a known artist country | 1,994 / 2,069 (96.4%) |
+| Tracks with a known artist country | 1,999 / 2,074 (96.4%) |
 
 Coverage measures completeness, not verification of every genre or country. Build time above is separate from source freshness.
 
